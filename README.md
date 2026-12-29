@@ -17,18 +17,15 @@ npm start
 npm test            # tests for reading the CLI output
 ```
 
-The server is chosen on the login page: **Local** (default) or **Dev**. Production and Testing are
-commented out in `src/main/settings.js` during the proof of concept.
+The server is chosen on the login page: **Local** (default, requires dds_web and dds_cli 
+to be set up with docker compose in dds_web) or **Dev**. Production and Testing are disabled for now.
 
 ### Using the local backend
 
-Start it with `docker compose up` in `dds_web/`. Log in as e.g. `unituser_1` / `password`; the
+Start the local backend with `docker compose up` in `dds_web/`. Go to the dds_desktop directory 
+and start it by running `npm start`. Log in as e.g. `unituser_1` / `password`; the
 one-time code is in mailcatcher, <http://localhost:1080>. The backend blocks
-login after a few attempts per hour (the limit is set to 10, but each attempt counts twice). To reset
-it locally: `docker restart dds_backend`.
-
-The backend refers to the storage as `weedmini`, its name inside Docker. `cli/dds_app.py` handles that,
-so nothing has to be added to `/etc/hosts`.
+login after a few attempts per hour. To reset it locally: `docker restart dds_backend`.
 
 ## What it does
 
@@ -46,7 +43,7 @@ The app starts the CLI through `cli/dds_app.py`, which adapts it to run without 
 password is read, how progress is drawn on Windows, the name of the local storage, and new attempts if
 the server refuses the connection. `dds_cli` itself is not changed.
 
-The rest of the CLI has a place in the app marked "TBD", which shows the command to use instead.
+The rest of the CLI commands that are not implemented yet are marked "TBD".
 
 Downloads are saved in `Downloads/DDS` unless changed. Each download gets its own folder there,
 with the CLI's own name: `DataDelivery_<time>_<project>_download/files/`.
@@ -82,7 +79,7 @@ Good to know:
 - The session token is saved per server in the app's data directory, not in `~/.dds_cli_token`.
   Being logged in to the app and in the terminal are therefore independent.
 - Logs, settings and temporary encrypted files are in the same directory
-  (macOS: `~/Library/Application Support/dds-desktop`). Temporary files of failed uploads are kept in
+  (e.g. macOS: `~/Library/Application Support/dds-desktop`). Temporary files of failed uploads are kept in
   `staging/` for troubleshooting and have to be deleted by hand.
 
 ## Limitations
